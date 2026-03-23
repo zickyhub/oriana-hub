@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oriana Academy — Content Hub 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ── Navy-Slate dark base ── */
+  --bg:#0e1117;--s1:#161b27;--s2:#1c2333;--s3:#222d40;
+  /* ── Electric blue primary ── */
+  --p:#4f8ef7;--p2:#6fa4ff;--p3:#93c5fd;
+  --pbg:rgba(79,142,247,0.1);--pbd:rgba(79,142,247,0.3);
+  /* ── Amber accent ── */
+  --am:#f59e0b;--ambg:rgba(245,158,11,0.1);--ambd:rgba(245,158,11,0.3);
+  /* ── Green success ── */
+  --gn:#10b981;--gnbg:rgba(16,185,129,0.1);--gnbd:rgba(16,185,129,0.3);
+  /* ── Rose danger ── */
+  --rose:#f43f5e;--rosebg:rgba(244,63,94,0.1);--rosebd:rgba(244,63,94,0.3);
+  /* ── Violet tag ── */
+  --vi:#a78bfa;--vibg:rgba(167,139,250,0.1);
+  /* ── Text ── */
+  --text:#f0f4ff;--t2:#94a3b8;--t3:#64748b;
+  /* ── Borders ── */
+  --bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.13);
+  /* ── Fonts ── */
+  --fh:'Playfair Display',Georgia,serif;--fb:'DM Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);font-size:14px;min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--s1);}
+::-webkit-scrollbar-thumb{background:var(--pbd);border-radius:3px;}
+
+.page{display:none;min-height:100vh;}
+.page.active{display:flex;flex-direction:column;}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:9999;}
+.spin{width:32px;height:32px;border:2.5px solid var(--pbg);border-top-color:var(--p);border-radius:50%;animation:sp .7s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+#loader p{font-size:12px;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;}
+
+/* ── LOGIN ── */
+#pg-login{align-items:center;justify-content:center;background:var(--bg);position:relative;overflow:hidden;}
+#pg-login::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(79,142,247,0.07) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+#pg-login::after{content:'OA';position:absolute;font-family:var(--fh);font-size:280px;font-weight:800;color:rgba(79,142,247,0.04);top:50%;left:50%;transform:translate(-50%,-55%);pointer-events:none;}
+
+.login-wrap{position:relative;z-index:1;width:100%;max-width:400px;padding:20px;}
+.login-box{background:var(--s1);border:1px solid var(--bd2);border-radius:20px;padding:40px 36px;box-shadow:0 24px 60px rgba(0,0,0,0.5);}
+.login-top{text-align:center;margin-bottom:30px;}
+.login-mark{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;background:linear-gradient(135deg,var(--p),#3b6fd4);border-radius:14px;font-family:var(--fh);font-size:19px;font-weight:800;color:#fff;margin-bottom:14px;box-shadow:0 8px 20px rgba(79,142,247,0.3);}
+.login-top h1{font-family:var(--fh);font-size:21px;font-weight:700;letter-spacing:-0.3px;color:var(--text);}
+.login-top p{color:var(--t3);font-size:12px;margin-top:4px;}
+.login-top .year-tag{display:inline-block;background:var(--pbg);border:1px solid var(--pbd);color:var(--p2);border-radius:100px;padding:3px 12px;font-size:10px;letter-spacing:1px;margin-top:8px;font-weight:600;}
+
+.role-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px;}
+.role-btn{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:12px;text-align:center;cursor:pointer;transition:all .2s;}
+.role-btn:hover{border-color:var(--bd2);}
+.role-btn.sel{background:var(--pbg);border-color:var(--pbd);}
+.rb-icon{font-size:20px;display:block;margin-bottom:5px;}
+.rb-label{font-size:12px;color:var(--t3);font-weight:500;}
+.role-btn.sel .rb-label{color:var(--p2);}
+
+.lf{margin-bottom:14px;}
+.lf label{display:block;font-size:10px;color:var(--t2);margin-bottom:6px;text-transform:uppercase;letter-spacing:1.2px;font-weight:500;}
+.lf input{width:100%;background:var(--s2);border:1px solid var(--bd2);border-radius:9px;color:var(--text);font-family:var(--fb);font-size:14px;padding:11px 13px;outline:none;transition:border-color .2s;}
+.lf input:focus{border-color:var(--p);}
+.lf input::placeholder{color:var(--t3);}
+.btn-login{width:100%;background:linear-gradient(135deg,var(--p),#3b6fd4);color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--fb);transition:opacity .2s;letter-spacing:0.2px;margin-top:4px;box-shadow:0 6px 18px rgba(79,142,247,0.25);}
+.btn-login:hover{opacity:.9;}
+.l-err{background:var(--rosebg);border:1px solid var(--rosebd);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--rose);margin-top:10px;display:none;}
+
+/* ── APP LAYOUT ── */
+#pg-app{flex-direction:column;}
+.topbar{background:var(--s1);border-bottom:1px solid var(--bd);padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:54px;position:sticky;top:0;z-index:50;gap:12px;}
+.tb-l{display:flex;align-items:center;gap:12px;min-width:0;}
+.tb-logo{display:flex;align-items:center;gap:9px;flex-shrink:0;}
+.tb-mark{width:28px;height:28px;background:linear-gradient(135deg,var(--p),#3b6fd4);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:12px;font-weight:800;color:#fff;letter-spacing:-0.5px;}
+.tb-brand{font-family:var(--fh);font-size:14px;font-weight:700;letter-spacing:-0.3px;white-space:nowrap;color:var(--text);}
+.tb-year{font-size:10px;color:var(--p2);background:var(--pbg);border:1px solid var(--pbd);border-radius:100px;padding:2px 8px;font-weight:600;letter-spacing:0.5px;}
+.tb-sep{width:1px;height:18px;background:var(--bd);flex-shrink:0;}
+.tb-bc{font-size:12px;color:var(--t3);cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.tb-bc:hover{color:var(--text);}
+.tb-r{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.tb-user{display:flex;align-items:center;gap:8px;}
+.tb-av{width:28px;height:28px;border-radius:50%;background:var(--pbg);border:1px solid var(--pbd);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--p2);}
+.tb-uinfo{display:flex;flex-direction:column;gap:1px;}
+.tb-uname{font-size:12px;color:var(--text);font-weight:500;}
+.rb{font-size:9px;padding:2px 7px;border-radius:100px;font-weight:700;letter-spacing:0.3px;}
+.rb-admin{background:var(--rosebg);color:var(--rose);border:1px solid var(--rosebd);}
+.rb-viewer{background:var(--ambg);color:var(--am);border:1px solid var(--ambd);}
+
+.admin-icon-btn{width:32px;height:32px;border-radius:8px;background:var(--rosebg);border:1px solid var(--rosebd);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;font-size:14px;position:relative;}
+.admin-icon-btn:hover{background:rgba(244,63,94,0.18);}
+.admin-icon-btn .adm-tooltip{position:absolute;top:38px;right:0;background:var(--s2);border:1px solid var(--bd2);border-radius:8px;padding:6px 12px;font-size:11px;color:var(--text);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;}
+.admin-icon-btn:hover .adm-tooltip{opacity:1;}
+
+.btn-signout{background:transparent;border:1px solid var(--bd);border-radius:7px;padding:5px 12px;font-size:11px;color:var(--t3);cursor:pointer;font-family:var(--fb);transition:all .2s;white-space:nowrap;}
+.btn-signout:hover{border-color:var(--rosebd);color:var(--rose);}
+
+/* ── ADMIN PANEL ── */
+.adm-panel-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:150;align-items:flex-start;justify-content:flex-end;padding:62px 18px 18px;backdrop-filter:blur(4px);}
+.adm-panel-bg.open{display:flex;}
+.adm-panel{background:var(--s1);border:1px solid var(--pbd);border-radius:18px;width:320px;max-height:80vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,0.6);}
+.adp-head{padding:18px 20px 14px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;}
+.adp-head h3{font-family:var(--fh);font-size:15px;font-weight:700;color:var(--p2);}
+.adp-close{background:transparent;border:none;color:var(--t3);font-size:18px;cursor:pointer;line-height:1;}
+.adp-close:hover{color:var(--text);}
+.adp-body{padding:18px 20px;}
+.adp-section{margin-bottom:20px;}
+.adp-sec-title{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--t3);font-weight:500;margin-bottom:11px;padding-bottom:6px;border-bottom:1px solid var(--bd);}
+.adp-stat{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.03);}
+.adp-stat:last-child{border-bottom:none;}
+.adp-stat-label{font-size:12px;color:var(--t3);}
+.adp-stat-val{font-size:13px;font-weight:600;color:var(--text);}
+.adp-stat-val.red{color:var(--rose);}
+.adp-stat-val.gold{color:var(--am);}
+.adp-stat-val.green{color:var(--gn);}
+.adp-field{margin-bottom:11px;}
+.adp-field label{display:block;font-size:10px;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px;}
+.adp-field input{width:100%;background:var(--s2);border:1px solid var(--bd2);border-radius:8px;color:var(--text);font-family:var(--fb);font-size:13px;padding:9px 11px;outline:none;transition:border-color .2s;}
+.adp-field input:focus{border-color:var(--p);}
+.btn-adp{width:100%;background:linear-gradient(135deg,var(--p),#3b6fd4);color:#fff;border:none;border-radius:8px;padding:10px;font-size:13px;cursor:pointer;font-family:var(--fb);font-weight:500;transition:opacity .2s;margin-top:4px;}
+.btn-adp:hover{opacity:.88;}
+.btn-adp-outline{width:100%;background:transparent;color:var(--t3);border:1px solid var(--bd);border-radius:8px;padding:9px;font-size:12px;cursor:pointer;font-family:var(--fb);transition:all .2s;margin-top:6px;}
+.btn-adp-outline:hover{border-color:var(--rosebd);color:var(--rose);}
+.adp-msg{font-size:11px;color:var(--gn);margin-top:8px;display:none;}
+
+/* ── NAV TABS ── */
+.navtabs{background:var(--s1);border-bottom:1px solid var(--bd);padding:0 22px;display:flex;gap:0;overflow-x:auto;}
+.nt{padding:13px 17px;font-size:13px;color:var(--t2);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;font-family:var(--fb);}
+.nt:hover{color:var(--text);}
+.nt.on{color:var(--p2);border-bottom-color:var(--p);}
+
+/* ── CONTENT ── */
+.content{flex:1;padding:24px;max-width:1100px;margin:0 auto;width:100%;}
+.vw{display:none;}
+.vw.on{display:block;}
+.sec-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;flex-wrap:wrap;gap:12px;}
+.sec-hd-l h2{font-family:var(--fh);font-size:22px;font-weight:700;letter-spacing:-0.5px;color:var(--text);}
+.sec-hd-l p{font-size:12px;color:var(--t3);margin-top:3px;}
+.btn-pri{background:linear-gradient(135deg,var(--p),#3b6fd4);color:#fff;border:none;border-radius:9px;padding:9px 18px;font-size:13px;cursor:pointer;font-family:var(--fb);font-weight:500;transition:opacity .2s;box-shadow:0 4px 12px rgba(79,142,247,0.2);}
+.btn-pri:hover{opacity:.88;}
+
+.legend{display:flex;gap:16px;margin-bottom:18px;flex-wrap:wrap;}
+.lg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t3);}
+.lg-dot{width:8px;height:8px;border-radius:2px;}
+
+/* ── CALENDAR ── */
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px;}
+.cc{background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:16px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;position:relative;overflow:hidden;}
+.cc:hover{transform:translateY(-2px);border-color:var(--pbd);box-shadow:0 10px 32px rgba(0,0,0,0.5);}
+.cc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.cc.tv::before{background:linear-gradient(90deg,var(--rose),#fb7185);}
+.cc.tai::before{background:linear-gradient(90deg,var(--am),#fbbf24);}
+.cc.ts::before{background:linear-gradient(90deg,var(--p),var(--p2));}
+.cc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px;}
+.cc-day{font-size:11px;color:var(--t3);font-weight:500;}
+.cc-badges{display:flex;gap:5px;align-items:center;}
+.tbg{font-size:9px;padding:2px 8px;border-radius:100px;font-weight:700;letter-spacing:0.3px;}
+.tbg-v{background:var(--rosebg);color:var(--rose);}
+.tbg-a{background:var(--ambg);color:var(--am);}
+.tbg-s{background:var(--pbg);color:var(--p2);}
+.sic{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;}
+.sic-ok{background:var(--gnbg);color:var(--gn);}
+.sic-no{background:var(--rosebg);color:var(--rose);}
+.sic-pend{background:rgba(255,255,255,0.04);color:var(--t3);border:1px solid var(--bd);}
+.cc-title{font-family:var(--fh);font-size:13px;font-weight:700;margin-bottom:5px;line-height:1.35;letter-spacing:-0.2px;color:var(--text);}
+.cc-cap{font-size:11px;color:var(--t2);line-height:1.6;}
+.cc-theme{font-size:10px;color:var(--p3);margin-top:6px;opacity:.8;}
+.cc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:11px;padding-top:9px;border-top:1px solid var(--bd);}
+.cc-link{font-size:11px;color:var(--p);display:flex;align-items:center;gap:3px;}
+.cc-link:hover{color:var(--p2);}
+.cc-acts{display:flex;gap:4px;}
+.ba{border-radius:6px;padding:3px 8px;font-size:9px;cursor:pointer;font-weight:700;border:1px solid;transition:all .18s;}
+.ba-ok{background:var(--gnbg);color:var(--gn);border-color:var(--gnbd);}
+.ba-rej{background:var(--rosebg);color:var(--rose);border-color:var(--rosebd);}
+.ba-ed{background:var(--ambg);color:var(--am);border-color:var(--ambd);}
+.ba-del{background:var(--rosebg);color:var(--rose);border-color:var(--rosebd);}
+
+/* ── DETAIL ── */
+.back-row{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--t2);cursor:pointer;margin-bottom:18px;padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--s2);transition:all .2s;}
+.back-row:hover{border-color:var(--pbd);color:var(--p2);}
+.det-card{background:var(--s2);border:1px solid var(--bd);border-radius:18px;overflow:hidden;}
+.det-head{background:linear-gradient(135deg,rgba(79,142,247,0.1),rgba(79,142,247,0.02));padding:26px 28px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;}
+.dh-l h1{font-family:var(--fh);font-size:22px;font-weight:800;letter-spacing:-0.5px;line-height:1.2;color:var(--text);}
+.dh-meta{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap;}
+.dh-meta span{font-size:11px;color:var(--t2);}
+.dh-r{display:flex;gap:8px;flex-wrap:wrap;}
+.btn-ed-d{background:var(--ambg);color:var(--am);border:1px solid var(--ambd);border-radius:9px;padding:8px 16px;font-size:12px;cursor:pointer;font-weight:500;font-family:var(--fb);}
+.btn-del-d{background:var(--rosebg);color:var(--rose);border:1px solid var(--rosebd);border-radius:9px;padding:8px 16px;font-size:12px;cursor:pointer;font-weight:500;font-family:var(--fb);}
+.det-body{padding:28px;}
+.status-bar{display:flex;align-items:center;justify-content:space-between;background:var(--s3);border:1px solid var(--bd);border-radius:12px;padding:13px 16px;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+.sb-s{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);}
+.sb-dot{width:8px;height:8px;border-radius:50%;}
+.sb-acts{display:flex;gap:7px;}
+.btn-appr{background:var(--gnbg);color:var(--gn);border:1px solid var(--gnbd);border-radius:8px;padding:7px 15px;font-size:11px;cursor:pointer;font-weight:600;font-family:var(--fb);}
+.btn-rej-l{background:var(--rosebg);color:var(--rose);border:1px solid var(--rosebd);border-radius:8px;padding:7px 15px;font-size:11px;cursor:pointer;font-weight:600;font-family:var(--fb);}
+.btn-pend{background:var(--ambg);color:var(--am);border:1px solid var(--ambd);border-radius:8px;padding:7px 15px;font-size:11px;cursor:pointer;font-weight:600;font-family:var(--fb);}
+.det-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+@media(max-width:600px){.det-grid{grid-template-columns:1fr;}}
+.ds-label{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;font-weight:500;}
+.ds-val{font-size:13px;line-height:1.8;color:var(--t2);}
+.script-box{background:var(--s3);border:1px solid var(--bd);border-radius:11px;padding:20px;font-size:13px;line-height:2.1;color:var(--text);white-space:pre-wrap;}
+
+/* ── LISTS ── */
+.list-card{background:var(--s2);border:1px solid var(--bd);border-radius:15px;overflow:hidden;margin-bottom:11px;transition:border-color .2s,box-shadow .2s;}
+.list-card:hover{border-color:var(--pbd);box-shadow:0 6px 20px rgba(0,0,0,0.3);}
+.lc-head{background:linear-gradient(135deg,rgba(79,142,247,0.08),rgba(79,142,247,0.01));padding:14px 18px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.lc-head.gold-head{background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(245,158,11,0.01));}
+.lc-title{font-family:var(--fh);font-size:14px;font-weight:700;letter-spacing:-0.2px;color:var(--text);}
+.lc-meta{font-size:11px;color:var(--p3);margin-top:3px;opacity:.9;}
+.lc-meta.gm{color:var(--am);}
+.lc-body{padding:18px;}
+.script-text{font-size:13px;line-height:2.1;color:var(--t2);white-space:pre-wrap;}
+.lc-acts{display:flex;gap:6px;}
+
+/* ── QUESTIONS ── */
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:10px;}
+.qc{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:13px 16px;display:flex;gap:11px;transition:border-color .2s;}
+.qc:hover{border-color:var(--pbd);}
+.q-num{font-family:var(--fh);font-size:17px;font-weight:800;color:rgba(79,142,247,0.3);min-width:24px;}
+.q-text{font-size:13px;line-height:1.65;flex:1;color:var(--t2);}
+.qtag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:100px;margin-top:5px;font-weight:500;}
+.qt-it{background:var(--rosebg);color:var(--rose);}
+.qt-f{background:var(--ambg);color:var(--am);}
+.qt-c{background:var(--vibg);color:var(--vi);}
+.qt-ca{background:var(--gnbg);color:var(--gn);}
+.q-acts{display:flex;gap:5px;margin-top:7px;}
+
+/* ── LOG ── */
+.log-table-wrap{background:var(--s2);border:1px solid var(--bd);border-radius:14px;overflow:hidden;}
+.log-table{width:100%;border-collapse:collapse;}
+.log-table th{padding:11px 16px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--t3);border-bottom:1px solid var(--bd);text-align:left;font-weight:500;}
+.log-table td{padding:11px 16px;font-size:12px;border-bottom:1px solid rgba(255,255,255,0.03);color:var(--t2);}
+.log-table tr:last-child td{border-bottom:none;}
+.log-table tr:hover td{background:rgba(255,255,255,0.02);}
+
+/* ── MODAL ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(5,8,16,0.9);z-index:200;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.modal-bg.open{display:flex;}
+.modal{background:var(--s1);border:1px solid var(--pbd);border-radius:18px;padding:26px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,0.7);}
+.modal-ttl{font-family:var(--fh);font-size:17px;font-weight:700;margin-bottom:18px;color:var(--text);}
+.mf{margin-bottom:13px;}
+.mf label{display:block;font-size:10px;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.8px;}
+.mf input,.mf textarea,.mf select{width:100%;background:var(--s2);border:1px solid var(--bd2);border-radius:9px;color:var(--text);font-family:var(--fb);font-size:13px;padding:10px 12px;outline:none;transition:border-color .2s;}
+.mf input:focus,.mf textarea:focus,.mf select:focus{border-color:var(--p);}
+.mf select option{background:var(--s1);}
+.mf textarea{resize:vertical;min-height:85px;line-height:1.6;}
+.modal-acts{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;}
+.btn-cancel{background:transparent;color:var(--t2);border:1px solid var(--bd);border-radius:9px;padding:9px 18px;font-size:13px;cursor:pointer;font-family:var(--fb);}
+.btn-cancel:hover{border-color:var(--bd2);color:var(--text);}
+.btn-ms{background:linear-gradient(135deg,var(--p),#3b6fd4);color:#fff;border:none;border-radius:9px;padding:9px 20px;font-size:13px;cursor:pointer;font-family:var(--fb);font-weight:500;}
+.btn-ms:hover{opacity:.88;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;right:22px;padding:10px 18px;border-radius:10px;font-size:12px;font-family:var(--fb);opacity:0;transition:all .3s;pointer-events:none;z-index:999;display:flex;align-items:center;gap:7px;}
+.toast.show{opacity:1;}
+.t-ok{background:#0a1f16;border:1px solid var(--gnbd);color:#34d399;}
+.t-err{background:#1a0a0e;border:1px solid var(--rosebd);color:#fb7185;}
+.t-info{background:#0d1224;border:1px solid var(--pbd);color:var(--p2);}
+
+.empty-st{text-align:center;padding:48px 20px;color:var(--t3);}
+.empty-st .ei{font-size:32px;opacity:.25;margin-bottom:10px;}
+
+@media(max-width:640px){
+  .content{padding:14px;}
+  .topbar{padding:0 14px;}
+  .navtabs{padding:0 14px;}
+  .det-head,.det-body{padding:18px;}
+  .tb-brand,.tb-year{display:none;}
+}
+
+/* ── FEEDBACK REACTIONS ── */
+.fb-bar{display:flex;gap:5px;align-items:center;padding:10px 16px;border-top:1px solid var(--bd);background:rgba(255,255,255,0.015);flex-wrap:wrap;}
+.fb-bar-label{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:1px;font-weight:500;margin-right:4px;white-space:nowrap;}
+.fb-btn{display:inline-flex;align-items:center;gap:4px;background:var(--s3);border:1px solid var(--bd);border-radius:100px;padding:4px 10px;cursor:pointer;transition:all .18s;font-size:12px;user-select:none;}
+.fb-btn:hover{border-color:var(--pbd);background:var(--pbg);transform:scale(1.06);}
+.fb-btn.reacted{border-color:var(--pbd);background:var(--pbg);}
+.fb-btn .fb-emoji{font-size:14px;line-height:1;}
+.fb-btn .fb-count{font-size:11px;font-weight:700;color:var(--t2);min-width:8px;}
+.fb-btn.reacted .fb-count{color:var(--p2);}
+
+/* detail feedback */
+.det-fb{background:var(--s3);border:1px solid var(--bd);border-radius:14px;padding:20px 22px;margin-top:22px;}
+.det-fb-title{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;font-weight:500;margin-bottom:14px;}
+.det-fb-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.det-fb-btn{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:7px 16px;cursor:pointer;transition:all .2s;font-size:13px;}
+.det-fb-btn:hover{border-color:var(--pbd);background:var(--pbg);transform:translateY(-1px);}
+.det-fb-btn.reacted{border-color:var(--pbd);background:var(--pbg);box-shadow:0 0 12px rgba(79,142,247,0.15);}
+.det-fb-btn .dfb-emoji{font-size:18px;}
+.det-fb-btn .dfb-label{font-size:12px;color:var(--t2);font-weight:500;}
+.det-fb-btn.reacted .dfb-label{color:var(--p2);}
+.det-fb-btn .dfb-count{font-size:13px;font-weight:700;color:var(--t3);min-width:12px;}
+.det-fb-btn.reacted .dfb-count{color:var(--p);}
+.fb-who{font-size:11px;color:var(--t3);margin-top:4px;line-height:1.7;}
+.fb-who span{color:var(--p3);}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="spin"></div><p>LOADING...</p></div>
+
+<!-- ══ LOGIN ══ -->
+<div class="page" id="pg-login">
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-top">
+        <div class="login-mark">OA</div>
+        <h1>Oriana Academy</h1>
+        <p>Content Management Hub</p>
+        <div class="year-tag">2026</div>
+      </div>
+      <div class="role-row">
+        <div class="role-btn sel" id="rb-admin" onclick="setRole('admin')">
+          <span class="rb-icon">🛡️</span>
+          <span class="rb-label">Admin</span>
+        </div>
+        <div class="role-btn" id="rb-viewer" onclick="setRole('viewer')">
+          <span class="rb-icon">👁️</span>
+          <span class="rb-label">Viewer</span>
+        </div>
+      </div>
+      <div class="lf">
+        <label>Your Name</label>
+        <input type="text" id="l-name" placeholder="Enter your name" autocomplete="off">
+      </div>
+      <div class="lf" id="l-pass-wrap">
+        <label>Password</label>
+        <input type="password" id="l-pass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()" autocomplete="off">
+      </div>
+      <button class="btn-login" onclick="doLogin()">Sign In →</button>
+      <div class="l-err" id="l-err">Incorrect password. Please try again.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div class="page" id="pg-app">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-l">
+      <div class="tb-logo">
+        <div class="tb-mark">OA</div>
+        <span class="tb-brand">Oriana Academy</span>
+        <span class="tb-year">2026</span>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-bc" id="bc" onclick="goBack()"><span id="bc-txt">Calendar</span></div>
+    </div>
+    <div class="tb-r">
+      <!-- ADMIN ICON — only shown for admin -->
+      <div class="admin-icon-btn" id="adm-btn" onclick="toggleAdminPanel()" style="display:none;">
+        🛡️
+        <div class="adm-tooltip">Admin Panel</div>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-user">
+        <div class="tb-av" id="tb-av">?</div>
+        <div class="tb-uinfo">
+          <span class="tb-uname" id="tb-uname">—</span>
+          <span class="rb" id="tb-rbadge">—</span>
+        </div>
+      </div>
+      <button class="btn-signout" onclick="logout()">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL OVERLAY -->
+  <div class="adm-panel-bg" id="adm-panel-bg" onclick="closeAdminPanel(event)">
+    <div class="adm-panel" onclick="event.stopPropagation()">
+      <div class="adp-head">
+        <h3>🛡️ Admin Panel</h3>
+        <button class="adp-close" onclick="closeAdminPanel()">✕</button>
+      </div>
+      <div class="adp-body">
+
+        <div class="adp-section">
+          <div class="adp-sec-title">Content Overview</div>
+          <div class="adp-stat"><span class="adp-stat-label">Total Posts</span><span class="adp-stat-val" id="adp-total">—</span></div>
+          <div class="adp-stat"><span class="adp-stat-label">Approved</span><span class="adp-stat-val green" id="adp-approved">—</span></div>
+          <div class="adp-stat"><span class="adp-stat-label">Pending</span><span class="adp-stat-val gold" id="adp-pending">—</span></div>
+          <div class="adp-stat"><span class="adp-stat-label">Rejected</span><span class="adp-stat-val red" id="adp-rejected">—</span></div>
+          <div class="adp-stat"><span class="adp-stat-label">Logins Recorded</span><span class="adp-stat-val" id="adp-logins">—</span></div>
+        </div>
+
+        <div class="adp-section">
+          <div class="adp-sec-title">Change Admin Password</div>
+          <div class="adp-field">
+            <label>Current Password</label>
+            <input type="password" id="adp-cur" placeholder="Current password" autocomplete="off">
+          </div>
+          <div class="adp-field">
+            <label>New Password</label>
+            <input type="password" id="adp-new" placeholder="New password" autocomplete="off">
+          </div>
+          <div class="adp-field">
+            <label>Confirm New Password</label>
+            <input type="password" id="adp-conf" placeholder="Confirm new password" autocomplete="off">
+          </div>
+          <button class="btn-adp" onclick="changeAdminPass()">Update Password</button>
+          <div class="adp-msg" id="adp-msg">✓ Password updated successfully.</div>
+        </div>
+
+        <div class="adp-section">
+          <div class="adp-sec-title">Viewer Password (Optional)</div>
+          <div class="adp-field">
+            <label>Set Viewer Password (leave blank = free access)</label>
+            <input type="password" id="adp-vp" placeholder="Set viewer password" autocomplete="off">
+          </div>
+          <button class="btn-adp" onclick="saveViewerPass()">Save Viewer Password</button>
+          <button class="btn-adp-outline" onclick="clearViewerPass()">Remove Viewer Password</button>
+          <div class="adp-msg" id="adp-vp-msg">✓ Viewer password updated.</div>
+        </div>
+
+        <div class="adp-section">
+          <div class="adp-sec-title">Storage Info</div>
+          <div class="adp-stat"><span class="adp-stat-label">Storage type</span><span class="adp-stat-val" style="color:var(--muted3);font-size:11px;">Claude built-in</span></div>
+          <div class="adp-stat"><span class="adp-stat-label">Persists across</span><span class="adp-stat-val" style="color:var(--muted3);font-size:11px;">Same browser + account</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV TABS -->
+  <div class="navtabs">
+    <div class="nt on" onclick="sv('calendar',this)">📅 Calendar</div>
+    <div class="nt" onclick="sv('scripts',this)">🎬 Scripts</div>
+    <div class="nt" onclick="sv('aivideos',this)">🤖 AI Videos</div>
+    <div class="nt" onclick="sv('questions',this)">❓ Questions</div>
+    <div class="nt" id="tab-log" onclick="sv('loginlog',this)" style="display:none;">📋 Login Log</div>
+  </div>
+
+  <div class="content">
+
+    <!-- CALENDAR -->
+    <div class="vw on" id="vw-calendar">
+      <div class="sec-hd">
+        <div class="sec-hd-l"><h2>April 2026 — Content Calendar</h2><p>Click any post to view full details and linked script</p></div>
+        <button class="btn-pri" id="btn-ac" onclick="openModal('cal')" style="display:none;">+ Add Post</button>
+      </div>
+      <div class="legend">
+        <div class="lg-item"><div class="lg-dot" style="background:#e53e3e;"></div>Video Script</div>
+        <div class="lg-item"><div class="lg-dot" style="background:var(--gold);"></div>AI Video</div>
+        <div class="lg-item"><div class="lg-dot" style="background:#6366f1;"></div>Static Post</div>
+        <div class="lg-item" style="font-size:11px;color:var(--muted3);">✅ Approved · ⏳ Pending · ❌ Rejected</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="vw" id="vw-detail">
+      <div class="back-row" onclick="goBack()">← Back to Calendar</div>
+      <div id="det-content"></div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <div class="vw" id="vw-scripts">
+      <div class="sec-hd">
+        <div class="sec-hd-l"><h2>Video Scripts</h2><p>30-second Tamil reels — all 6 scripts</p></div>
+        <button class="btn-pri" id="btn-as" onclick="openModal('script')" style="display:none;">+ Add Script</button>
+      </div>
+      <div id="scriptList"></div>
+    </div>
+
+    <!-- AI VIDEOS -->
+    <div class="vw" id="vw-aivideos">
+      <div class="sec-hd">
+        <div class="sec-hd-l"><h2>AI Video Concepts</h2><p>Ready-to-use prompts for Pictory, InVideo, Runway</p></div>
+        <button class="btn-pri" id="btn-aai" onclick="openModal('ai')" style="display:none;">+ Add AI Video</button>
+      </div>
+      <div id="aiList"></div>
+    </div>
+
+    <!-- QUESTIONS -->
+    <div class="vw" id="vw-questions">
+      <div class="sec-hd">
+        <div class="sec-hd-l"><h2>Content Questions</h2><p>30 hooks for reels and posts</p></div>
+        <button class="btn-pri" id="btn-aq" onclick="openModal('q')" style="display:none;">+ Add Question</button>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+
+    <!-- LOGIN LOG -->
+    <div class="vw" id="vw-loginlog">
+      <div class="sec-hd">
+        <div class="sec-hd-l"><h2>Login Log</h2><p>All sessions recorded</p></div>
+        <button class="btn-pri" onclick="clearLog()">Clear Log</button>
+      </div>
+      <div class="log-table-wrap">
+        <table class="log-table">
+          <thead><tr><th>#</th><th>Name</th><th>Role</th><th>Time</th></tr></thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <div class="modal-ttl" id="modal-ttl">Add</div>
+    <div id="modal-flds"></div>
+    <div class="modal-acts">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-ms" onclick="saveModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══ STATE ═══ */
+let S={role:null,name:null};
+let editIdx=null,editType=null,prevVw='calendar';
+let DB={cal:[],script:[],ai:[],q:[],log:[]};
+let ADMIN_PASS='oriana2025';
+let VIEWER_PASS='';
+
+/* ═══ DEFAULT DATA ═══ */
+const DEF={
+  cal:[
+    {day:'Wed, 1 Apr 2026',type:'video',title:'"Fresher ku experience venum" Cycle',caption:'Script 1 — The fresher trap. Full 30-sec reel about the vicious cycle all freshers face.',theme:'🔥 Hook: Pain Point',status:'pending',si:0},
+    {day:'Thu, 2 Apr 2026',type:'static',title:'Top 5 IT Skills Employers Want in 2026',caption:'Carousel/infographic. Bold list format. High save value post.',theme:'📊 Value Post',status:'pending',si:null},
+    {day:'Fri, 3 Apr 2026',type:'static',title:'Skill Gap — Real Stats Infographic',caption:'"India la 60% graduates are unemployable — Not because of degree, because of skill gap."',theme:'📣 Awareness',status:'pending',si:null},
+    {day:'Sat, 4 Apr 2026',type:'ai',title:'Animated: "What Happens After Degree?"',caption:'AI motion video — degree → confusion → skill gap → solution flow animation.',theme:'🎯 Story Flow',status:'pending',si:null},
+    {day:'Mon, 6 Apr 2026',type:'static',title:'Question Post: "Unaku IT la interest iruka?"',caption:'Poll style engagement post. High comment potential.',theme:'💬 Engagement',status:'pending',si:null},
+    {day:'Tue, 7 Apr 2026',type:'static',title:'Salary: With Skill vs Without',caption:'Fresher without skill: ₹0 | With right skill: ₹25k–40k/month.',theme:'💰 Proof',status:'pending',si:null},
+    {day:'Wed, 8 Apr 2026',type:'video',title:'"Course en important?" — Myth Break',caption:'30-sec reel. Structure 1 format. Certificate ≠ Skill.',theme:'💡 Myth Break',status:'pending',si:1},
+    {day:'Thu, 9 Apr 2026',type:'static',title:'Before vs After Oriana Academy',caption:'Split graphic: No direction → Clear path, real projects, offer letter.',theme:'✅ Transformation',status:'pending',si:null},
+    {day:'Fri, 10 Apr 2026',type:'static',title:'What You\'ll Build in 3 Months',caption:'Visual roadmap. Month 1: Fundamentals → Month 2: Projects → Month 3: Interview Ready.',theme:'🗺 Roadmap',status:'pending',si:null},
+    {day:'Sat, 11 Apr 2026',type:'ai',title:'Cinematic: "Your IT Career Starts Here"',caption:'AI video — cinematic brand film. Motivational BGM.',theme:'🎥 Brand Film',status:'pending',si:null},
+    {day:'Mon, 13 Apr 2026',type:'static',title:'Interview Tips — Top 3 Mistakes Freshers Make',caption:'Carousel. Mistake 1: No portfolio. 2: Vague answers. 3: No company research.',theme:'📋 Tips',status:'pending',si:null},
+    {day:'Tue, 14 Apr 2026',type:'static',title:'"Skill thaan unga first salary fix pannudhu"',caption:'Bold typography quote card. Dark background. www.orianaacademy.com.',theme:'💬 Motivation',status:'approved',si:null},
+    {day:'Wed, 15 Apr 2026',type:'video',title:'"Career Break? IT la pogalam" Reel',caption:'30-sec. Target: 25–30 age group. Gap year → fresh start.',theme:'🔄 Re-entry',status:'pending',si:2},
+    {day:'Thu, 16 Apr 2026',type:'static',title:'Student Testimonial / Success Story',caption:'"6 months gap irundha, ippo IT company la work pannren."',theme:'⭐ Social Proof',status:'pending',si:null},
+    {day:'Fri, 17 Apr 2026',type:'static',title:'IT Industry Demand — 2026 Numbers',caption:'"IT sector India la 5 lakh+ openings this year. Are you ready?"',theme:'📊 Industry Data',status:'pending',si:null},
+    {day:'Sat, 18 Apr 2026',type:'ai',title:'Day-in-Life: IT Student POV',caption:'AI video — morning routine → class → project → progress. Relatable.',theme:'🎬 Lifestyle',status:'pending',si:null},
+    {day:'Mon, 20 Apr 2026',type:'static',title:'FAQ: "Arts background — IT la pogalama?"',caption:'"Background matter aagathu. Skill matter aagum. We train everyone."',theme:'❓ FAQ',status:'pending',si:null},
+    {day:'Tue, 21 Apr 2026',type:'static',title:'Course Highlight — What Makes Us Different',caption:'Live Projects ✅ | Placement Support ✅ | Industry Mentors ✅.',theme:'🏆 USP',status:'pending',si:null},
+    {day:'Wed, 22 Apr 2026',type:'video',title:'"Self Learning Loop" — Stuck Students Reel',caption:'YouTube → Udemy → Coursera → Still no job. Structure 1.',theme:'🔁 Myth Break',status:'pending',si:3},
+    {day:'Thu, 23 Apr 2026',type:'static',title:'Interview Checklist for Freshers',caption:'10-point checklist. Resume, GitHub, LinkedIn, Portfolio, Mock Interview. High share value.',theme:'📋 Saveable',status:'pending',si:null},
+    {day:'Fri, 24 Apr 2026',type:'static',title:'Enrollment Open — Seats Limited',caption:'Urgency post. Early bird benefit. www.orianaacademy.com',theme:'🚨 Urgency',status:'pending',si:null},
+    {day:'Sat, 25 Apr 2026',type:'ai',title:'Transformation — Before/After Student',caption:'AI video — split screen. Confused → Confident. High conversion post.',theme:'✨ Transformation',status:'pending',si:null},
+    {day:'Mon, 27 Apr 2026',type:'static',title:'Why Now? IT Peak Hiring Season',caption:'"Q2 is peak hiring. Start learning now = job ready by Q3."',theme:'⏰ Timing',status:'pending',si:null},
+    {day:'Tue, 28 Apr 2026',type:'video',title:'"LinkedIn la offer letter — Neeya next?" Reel',caption:'FOMO angle. Watching friends\' offer letters. Strong CTA.',theme:'😮 FOMO Hook',status:'pending',si:4},
+    {day:'Wed, 29 Apr 2026',type:'static',title:'Month Recap — What We Shared This Month',caption:'Value summary post. Builds community trust.',theme:'📝 Recap',status:'pending',si:null},
+    {day:'Thu, 30 Apr 2026',type:'video',title:'"Search pannina career build aagathu" Closing Reel',caption:'Month-closing power reel. High energy. Strong CTA.',theme:'🔥 Closing Reel',status:'pending',si:5},
+  ],
+  script:[
+    {title:'Script 1 — "The Fresher Cycle"',meta:'Theme: Pain Point · All Freshers',content:`"Fresher ku experience venum."\n"Experience ku job venum."\n\nEnna oru cycle. 🔄\n\nDegree mudichavanga ellaarum face panra problem idhu.\n\nAana solution iruku —\n\nRight skill irundha,\nfresher nu paakka maataanga.\nIndustry ready nu paappaanga.\n\nOriana Academy la join pannuvangaluku —\nPortfolio irukum. Projects irukum. Confidence irukum.\n\nSkill thaan unga first salary fix pannudhu.\n\nStart pannunga today. 👇\nwww.orianaacademy.com`},
+    {title:'Script 2 — "Course En Important?"',meta:'Theme: Myth Break · Structure 1',content:`Course edukkanum nu theriyum.\n\nAana en edukkaanum nu theriyaama —\ncertificate collect pannrom.\n\nAdhu thaan myth.\n\nReality enna na —\nCourse = Skill + Portfolio + Job Ready.\n\nOriana Academy la —\nCertificate mattum illa.\nIndustry ready ah training varum.\n\nLink in bio. Join pannunga.\nwww.orianaacademy.com`},
+    {title:'Script 3 — "Career Break"',meta:'Theme: Re-entry · 24–30 Age Group',content:`"Gap year aachi."\n"Late aagiduchu."\n"IT ku ipo pogalama?"\n\nPogalam. 💯\n\nCareer break therla. Skill break illaama irundhaa —\nIT industry unga-la accept pannum.\n\nOriana Academy la —\nBackground paakka maataanga.\nGap paakka maataanga.\nSkill mattum paappaanga.\n\n6 months training. Real projects.\nInterview prep. Placement support.\n\nLink in bio 👇\nwww.orianaacademy.com`},
+    {title:'Script 4 — "Self Learning Loop"',meta:'Theme: Stuck Learners · Structure 1',content:`YouTube — free course. ✅\nUdemy — 499 course. ✅\nCoursera — free audit. ✅\n\nStill job illa. ❌\n\nEnna problem?\n\nInformation iruku.\nDirection illa.\n\nYaaru guide pannanum?\nYaaru real world ku ready pannanum?\n\nAdhu thaan Oriana Academy panradhu.\n\nJust learning illa —\nCareer build pannrom.\n\nJoin pannunga. Link in bio 👇\nwww.orianaacademy.com`},
+    {title:'Script 5 — "LinkedIn FOMO"',meta:'Theme: FOMO Hook · High Share Potential',content:`LinkedIn open pannunga.\nScroll pannunga.\n\n"Excited to share my offer letter..."\n"Happy to announce I'll be joining..."\n\nUnaku eppo varum?\n\nFriends ellaarum post panraanga.\nNee mattum scroll pannitu paakkaara.\n\nAdhu thaan pain.\n\nAana solution — avan skill irundhan. Adhan.\n\nOriana Academy la —\nright skill, right training, right placement.\n\nLink in bio 👇\nwww.orianaacademy.com`},
+    {title:'Script 6 — "Search Pannina Build Aagathu"',meta:'Theme: Closing Power Reel',content:`Top 5 high paying jobs nu type pannunga.\nEllaa website layum same list varum.\n\nAI. Data Science. Cloud. Full Stack. Cyber Security.\n\nEllarukum theriyum.\n\nAana oru question —\nivlo perukku therinjirukum na,\nellarum ippo high salary job la irukanum la?\n\nReality enna na —\nProblem job illa. Problem — skill gap.\n\nSearch pannina career build aagathu.\nLearn pannina thaan build aagum.\n\nRight training. Right guidance. Right practice.\n\nVerum na — Oriana Academy la join pannunga.\nLink in bio 👇\nwww.orianaacademy.com`},
+  ],
+  ai:[
+    {title:'AI Video 1 — "What Happens After Degree?" (Apr 4)',concept:'Animated explainer. Degree → confusion → rejections → skill gap → Oriana Academy → success.',prompt:'Create a 20-30 second animated explainer. Style: Clean 2D motion graphics, dark background with red and white accents. Scene 1: Student holding degree certificate. Scene 2: Job rejection emails. Scene 3: "Skill Gap" text in red. Scene 4: Oriana Academy logo. Scene 5: Student with offer letter. End card: www.orianaacademy.com'},
+    {title:'AI Video 2 — "Your IT Career Starts Here" (Apr 11)',concept:'Cinematic brand film. Aspirational. Student → learning → achieving.',prompt:'Create a cinematic 25-second brand video. Aesthetic: Premium, dark tones, red/gold grade. Sequence: Morning alarm → laptop → coding → mentor → smiling student → "Placed at [Company]" → Oriana Academy logo. Text: "Learn. Build. Get Placed." Final: www.orianaacademy.com'},
+    {title:'AI Video 3 — "Day in Life: IT Student" (Apr 18)',concept:'Relatable lifestyle video. Home studying, online classes, building projects.',prompt:'Create a 20-second "day in life" video. POV: IT student at home. Scenes: Morning coffee + laptop → online class → coding → project output → celebrating → logging off. Tamil text: "Kazhagam illai. Laptop irundha poruma." End: Oriana Academy logo. Lo-fi music.'},
+    {title:'AI Video 4 — "Before vs After" (Apr 25)',concept:'High-impact transformation. Split screen before/after. Best for conversion.',prompt:'Create a 25-second split-screen video. Left "Before": Confused student, rejection emails. Right "After": Confident student, offer letter. Bold red dividing line. Text: "3 months. Real skills. Real job." Final: Oriana Academy logo. www.orianaacademy.com'},
+  ],
+  q:[
+    {q:'Course en important? Certificate mattum eduthutu poidra mathiri feel aagudhu — reality enna?',tag:'course'},
+    {q:'Epadi IT career la course use panni success aagalam? Real examples theriyuma?',tag:'it'},
+    {q:'IT industry exactly endha skills expect panudhu — 2026 la?',tag:'it'},
+    {q:'En itha course inga padikanum — online free courses irukku la?',tag:'course'},
+    {q:'Career break la irunthaalum IT la pogalam — itu possible ah?',tag:'career'},
+    {q:'Fresher ah epadi interview attend pannanum — first time nervousness epadi handle pannuvadhu?',tag:'fresher'},
+    {q:'Fresher ku experience venum cycle — itha epadi break pannuvadhu?',tag:'fresher'},
+    {q:'Portfolio epadi build pannuvadhu? Projects illa na epadi?',tag:'fresher'},
+    {q:'IT la first job epadi kedaikum? HR endha mathiri fresher-a prefer panraanga?',tag:'it'},
+    {q:'Self-learning vs structured training — endhadhu IT job ku better?',tag:'course'},
+    {q:'LinkedIn profile epadi optimize pannuvadhu IT jobs ku? Recruiter epadi paappaanga?',tag:'fresher'},
+    {q:'Resume la endha IT skills add pannanum? Lie pannalama?',tag:'fresher'},
+    {q:'IT la salary epadi negotiate pannuvadhu — fresher nervously solluvadhu epadi?',tag:'career'},
+    {q:'2026 la endha IT course highest ROI kudukkum — AI, Cloud, or Full Stack?',tag:'it'},
+    {q:'6 months la job-ready aagalam — realistic ah? Epadi?',tag:'course'},
+    {q:'2 years career break after degree — IT la re-enter epadi panuvadhu?',tag:'career'},
+    {q:'Arts or Commerce background — IT la pogalam? Eligibility?',tag:'fresher'},
+    {q:'Freelancing vs Full-time Job — IT freshers ku endhadhu better?',tag:'it'},
+    {q:'Remote IT jobs epadi apply pannuvadhu? India la irundhu foreign company possible ah?',tag:'career'},
+    {q:'Technical round epadi clear pannuvadhu — live coding fear epadi overcome pannuvadhu?',tag:'fresher'},
+    {q:'Salary expectation fresher epadi sollavadhu — too high sollla bayam, too low sollla loss?',tag:'fresher'},
+    {q:'Internship IT career ku important ah? Certificate only internship worth it ah?',tag:'career'},
+    {q:'GitHub profile epadi maintain pannuvadhu — HR paakuraangala?',tag:'it'},
+    {q:'AI tools epadi IT career la use aagum — threat ah or opportunity ah?',tag:'it'},
+    {q:'IT company la first 90 days epadi manage pannuvadhu — tips for new joiners?',tag:'career'},
+    {q:'Side projects epadi IT career la help pannudhu — recruiters notice panraangala?',tag:'fresher'},
+    {q:'Certification vs Degree — IT la endhadhu more value?',tag:'course'},
+    {q:'IT job rejections — 10 companies reject pannanga, en? What to fix?',tag:'fresher'},
+    {q:'Non-IT background student — 3 months la IT la jump pannalam? Real stories?',tag:'career'},
+    {q:'Oriana Academy epadi different — endha other coaching center la irundhu differ aagudhu?',tag:'course'},
+  ],
+  log:[]
+};
+
+/* ═══ STORAGE ═══ */
+async function loadAll(){
+  for(const k of ['cal','script','ai','q','log']){
+    try{const r=await window.storage.get('oa26_'+k);DB[k]=r?JSON.parse(r.value):JSON.parse(JSON.stringify(DEF[k]));}
+    catch(e){DB[k]=JSON.parse(JSON.stringify(DEF[k]));}
+  }
+  try{const r=await window.storage.get('oa26_ap');if(r)ADMIN_PASS=r.value;}catch(e){}
+  try{const r=await window.storage.get('oa26_vp');if(r)VIEWER_PASS=r.value;}catch(e){}
+}
+async function saveKey(k){try{await window.storage.set('oa26_'+k,JSON.stringify(DB[k]));}catch(e){}}
+
+/* ═══ LOGIN ═══ */
+let curRole='admin';
+function setRole(r){
+  curRole=r;
+  document.getElementById('rb-admin').classList.toggle('sel',r==='admin');
+  document.getElementById('rb-viewer').classList.toggle('sel',r==='viewer');
+  document.getElementById('l-pass-wrap').style.display='block';
+  document.getElementById('l-err').style.display='none';
+}
+function doLogin(){
+  const name=document.getElementById('l-name').value.trim();
+  const pass=document.getElementById('l-pass').value;
+  if(!name){showToast('Please enter your name','err');return;}
+  if(curRole==='admin'&&pass!==ADMIN_PASS){document.getElementById('l-err').style.display='block';return;}
+  if(curRole==='viewer'&&VIEWER_PASS&&pass!==VIEWER_PASS){document.getElementById('l-err').style.display='block';return;}
+  S={role:curRole,name};
+  DB.log.unshift({name,role:curRole,time:new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})});
+  saveKey('log');
+  initApp();
+}
+function logout(){
+  S={role:null,name:null};
+  ['l-name','l-pass'].forEach(id=>{document.getElementById(id).value='';});
+  document.getElementById('l-err').style.display='none';
+  setRole('admin');
+  showPg('pg-login');
+}
+
+/* ═══ APP INIT ═══ */
+function initApp(){
+  const isA=S.role==='admin';
+  document.getElementById('tb-uname').textContent=S.name;
+  document.getElementById('tb-av').textContent=S.name[0].toUpperCase();
+  document.getElementById('tb-rbadge').textContent=isA?'Admin':'Viewer';
+  document.getElementById('tb-rbadge').className='rb '+(isA?'rb-admin':'rb-viewer');
+  document.getElementById('adm-btn').style.display=isA?'flex':'none';
+  document.getElementById('tab-log').style.display=isA?'block':'none';
+  ['btn-ac','btn-as','btn-aai','btn-aq'].forEach(id=>{document.getElementById(id).style.display=isA?'inline-block':'none';});
+  sv('calendar',document.querySelector('.nt'));
+  renderAll();
+  showPg('pg-app');
+}
+
+/* ═══ ADMIN PANEL ═══ */
+function toggleAdminPanel(){
+  const ap=document.getElementById('adm-panel-bg');
+  if(ap.classList.contains('open')){ap.classList.remove('open');return;}
+  const total=DB.cal.length;
+  const approved=DB.cal.filter(c=>c.status==='approved').length;
+  const pending=DB.cal.filter(c=>c.status==='pending').length;
+  const rejected=DB.cal.filter(c=>c.status==='rejected').length;
+  document.getElementById('adp-total').textContent=total;
+  document.getElementById('adp-approved').textContent=approved;
+  document.getElementById('adp-pending').textContent=pending;
+  document.getElementById('adp-rejected').textContent=rejected;
+  document.getElementById('adp-logins').textContent=DB.log.length;
+  const vpField=document.getElementById('adp-vp');
+  if(vpField)vpField.value='';
+  ap.classList.add('open');
+}
+function closeAdminPanel(e){
+  if(!e||e.target===document.getElementById('adm-panel-bg'))
+    document.getElementById('adm-panel-bg').classList.remove('open');
+}
+function changeAdminPass(){
+  const cur=document.getElementById('adp-cur').value;
+  const nw=document.getElementById('adp-new').value;
+  const cf=document.getElementById('adp-conf').value;
+  if(cur!==ADMIN_PASS){showToast('Current password incorrect','err');return;}
+  if(!nw){showToast('New password cannot be empty','err');return;}
+  if(nw!==cf){showToast('Passwords do not match','err');return;}
+  ADMIN_PASS=nw;
+  window.storage.set('oa26_ap',nw);
+  document.getElementById('adp-cur').value='';
+  document.getElementById('adp-new').value='';
+  document.getElementById('adp-conf').value='';
+  const m=document.getElementById('adp-msg');
+  m.style.display='block';
+  setTimeout(()=>m.style.display='none',3000);
+  showToast('Admin password updated','ok');
+}
+function saveViewerPass(){
+  const vp=document.getElementById('adp-vp').value;
+  VIEWER_PASS=vp;
+  window.storage.set('oa26_vp',vp);
+  const m=document.getElementById('adp-vp-msg');
+  m.style.display='block';
+  setTimeout(()=>m.style.display='none',3000);
+  showToast(vp?'Viewer password set':'Viewer access is now open','ok');
+}
+function clearViewerPass(){
+  VIEWER_PASS='';
+  window.storage.set('oa26_vp','');
+  document.getElementById('adp-vp').value='';
+  showToast('Viewer password removed — free access','info');
+}
+
+/* ═══ PAGE / VIEW NAVIGATION ═══ */
+function showPg(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function sv(name,el){
+  if(el){document.querySelectorAll('.nt').forEach(t=>t.classList.remove('on'));el.classList.add('on');}
+  document.querySelectorAll('.vw').forEach(v=>v.classList.remove('on'));
+  document.getElementById('vw-'+name).classList.add('on');
+  const labels={calendar:'Calendar',scripts:'Scripts',aivideos:'AI Videos',questions:'Questions',loginlog:'Login Log',detail:'Post Detail'};
+  document.getElementById('bc-txt').textContent=labels[name]||name;
+  if(name==='loginlog')renderLog();
+  if(name!=='detail')prevVw=name;
+}
+function openDet(idx){prevVw='calendar';renderDet(idx);sv('detail',null);document.getElementById('bc-txt').textContent='Post Detail';}
+function goBack(){
+  const names=['calendar','scripts','aivideos','questions','loginlog'];
+  document.querySelectorAll('.nt').forEach((t,i)=>{t.classList.toggle('on',names[i]===prevVw);});
+  document.querySelectorAll('.vw').forEach(v=>v.classList.remove('on'));
+  document.getElementById('vw-'+prevVw).classList.add('on');
+  document.getElementById('bc-txt').textContent=({calendar:'Calendar',scripts:'Scripts',aivideos:'AI Videos',questions:'Questions',loginlog:'Login Log'}[prevVw]);
+}
+
+/* ═══ REACTIONS ═══ */
+const REACTIONS=[
+  {k:'fire',  e:'🔥', label:'Killa!'},
+  {k:'love',  e:'❤️', label:'Love it'},
+  {k:'check', e:'✅', label:'Post this'},
+  {k:'think', e:'🤔', label:'Review'},
+  {k:'wow',   e:'🤩', label:'Wow'},
+];
+function doReact(idx,key){
+  const d=DB.cal[idx];
+  if(!d.reactions)d.reactions={};
+  if(!d.reactions[key])d.reactions[key]={c:0,users:[]};
+  const r=d.reactions[key];
+  const ui=r.users.indexOf(S.name);
+  if(ui>=0){r.users.splice(ui,1);r.c=Math.max(0,r.c-1);}
+  else{r.users.push(S.name);r.c++;}
+  saveKey('cal');
+  renderCalendar();
+}
+
+/* ═══ RENDER HELPERS ═══ */
+function tbg(type){const m={video:'tbg-v',ai:'tbg-a',static:'tbg-s'},l={video:'🎬 VIDEO',ai:'🤖 AI',static:'🖼 STATIC'};return`<span class="tbg ${m[type]}">${l[type]}</span>`;}
+function sic(s){if(s==='approved')return`<div class="sic sic-ok" title="Approved">✓</div>`;if(s==='rejected')return`<div class="sic sic-no" title="Rejected">✕</div>`;return`<div class="sic sic-pend" title="Pending">○</div>`;}
+
+/* ═══ RENDER CALENDAR ═══ */
+function renderCalendar(){
+  const g=document.getElementById('calGrid');const isA=S.role==='admin';
+  if(!DB.cal.length){g.innerHTML='<div class="empty-st"><div class="ei">📅</div><p>No posts yet.</p></div>';return;}
+  g.innerHTML=DB.cal.map((d,i)=>`
+    <div class="cc t${d.type==='video'?'v':d.type==='ai'?'ai':'s'}" onclick="openDet(${i})">
+      <div class="cc-top"><span class="cc-day">${d.day}</span><div class="cc-badges">${tbg(d.type)}${sic(d.status)}</div></div>
+      <div class="cc-title">${d.title}</div>
+      <div class="cc-cap">${d.caption}</div>
+      <div class="cc-theme">${d.theme}</div>
+      <div class="cc-foot">
+        <span class="cc-link">View →</span>
+        ${isA?`<div class="cc-acts" onclick="event.stopPropagation()">
+          <button class="ba ba-ok" onclick="setSt(${i},'approved')">✓</button>
+          <button class="ba ba-rej" onclick="setSt(${i},'rejected')">✕</button>
+          <button class="ba ba-ed" onclick="openEdit('cal',${i})">Edit</button>
+          <button class="ba ba-del" onclick="del('cal',${i})">Del</button>
+        </div>`:''}
+      </div>
+      <div class="fb-bar" onclick="event.stopPropagation()">
+        <span class="fb-bar-label">Feedback</span>
+        ${REACTIONS.map(r=>{
+          const rv=d.reactions?.[r.k]||{c:0,users:[]};
+          const mine=rv.users&&rv.users.includes(S.name);
+          return`<button class="fb-btn${mine?' reacted':''}" onclick="doReact(${i},'${r.k}')" title="${r.label}">
+            <span class="fb-emoji">${r.e}</span><span class="fb-count">${rv.c||0}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>`).join('');
+}
+
+/* ═══ RENDER DETAIL ═══ */
+function renderDet(idx){
+  const d=DB.cal[idx];const isA=S.role==='admin';
+  const ls=d.si!==null&&d.si!==undefined?DB.script[d.si]:null;
+  const sc={approved:'sb-dot',pending:'sb-dot',rejected:'sb-dot'};
+  const scol={approved:'background:var(--gn)',pending:'background:var(--am)',rejected:'background:var(--rose)'};
+  const slbl={approved:'Approved',pending:'Pending Review',rejected:'Rejected'};
+  document.getElementById('det-content').innerHTML=`
+    <div class="det-card">
+      <div class="det-head">
+        <div class="dh-l">
+          <h1>${d.title}</h1>
+          <div class="dh-meta">${tbg(d.type)}<span>${d.day}</span><span>·</span><span>${d.theme}</span></div>
+        </div>
+        ${isA?`<div class="dh-r">
+          <button class="btn-ed-d" onclick="openEdit('cal',${idx})">Edit Post</button>
+          <button class="btn-del-d" onclick="del('cal',${idx})">Delete</button>
+        </div>`:''}
+      </div>
+      <div class="det-body">
+        <div class="status-bar">
+          <div class="sb-s"><div class="sb-dot" style="${scol[d.status]};"></div>Status: <strong>${slbl[d.status]}</strong></div>
+          ${isA?`<div class="sb-acts">
+            <button class="btn-appr" onclick="setSt(${idx},'approved');renderDet(${idx})">✓ Approve</button>
+            <button class="btn-pend" onclick="setSt(${idx},'pending');renderDet(${idx})">⏳ Pending</button>
+            <button class="btn-rej-l" onclick="setSt(${idx},'rejected');renderDet(${idx})">✕ Reject</button>
+          </div>`:''}
+        </div>
+        <div class="det-grid">
+          <div>
+            <div style="margin-bottom:20px;"><div class="ds-label">Description</div><div class="ds-val">${d.caption}</div></div>
+            <div style="margin-bottom:20px;"><div class="ds-label">Post Type</div><div class="ds-val">${d.type==='video'?'🎬 Video Script Reel':d.type==='ai'?'🤖 AI Generated Video':'🖼 Static Image Post'}</div></div>
+            <div><div class="ds-label">CTA / Contact</div><div class="ds-val" style="color:var(--red3);">www.orianaacademy.com<br>techzenprime@gmail.com</div></div>
+          </div>
+          <div>
+            <div class="ds-label">${ls?'Linked Script':'Notes'}</div>
+            <div class="script-box">${ls?ls.content:d.type==='static'?'Static post — design in Canva or Adobe Express.':d.type==='ai'?'AI Video — use prompt from AI Videos tab in Pictory / InVideo / Runway.':'No script linked. Set Script Index in Edit.'}</div>
+          </div>
+        </div>
+        <div class="det-fb">
+          <div class="det-fb-title">Team Feedback</div>
+          <div class="det-fb-row">
+            ${REACTIONS.map(r=>{
+              const rv=d.reactions?.[r.k]||{c:0,users:[]};
+              const mine=rv.users&&rv.users.includes(S.name);
+              return`<button class="det-fb-btn${mine?' reacted':''}" onclick="doReact(${idx},'${r.k}');renderDet(${idx})">
+                <span class="dfb-emoji">${r.e}</span>
+                <span class="dfb-label">${r.label}</span>
+                <span class="dfb-count">${rv.c||0}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          ${REACTIONS.filter(r=>(d.reactions?.[r.k]?.users||[]).length>0).map(r=>{
+            const users=d.reactions[r.k].users;
+            return`<div class="fb-who">${r.e} <span>${users.join(', ')}</span></div>`;
+          }).join('')||`<div class="fb-who" style="color:var(--t3);font-style:italic;">No reactions yet — be the first!</div>`}
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ═══ RENDER SCRIPTS ═══ */
+function renderScripts(){
+  const l=document.getElementById('scriptList');const isA=S.role==='admin';
+  if(!DB.script.length){l.innerHTML='<div class="empty-st"><div class="ei">🎬</div><p>No scripts.</p></div>';return;}
+  l.innerHTML=DB.script.map((s,i)=>`
+    <div class="list-card">
+      <div class="lc-head">
+        <div><div class="lc-title">${s.title}</div><div class="lc-meta">${s.meta}</div></div>
+        ${isA?`<div class="lc-acts"><button class="ba ba-ed" onclick="openEdit('script',${i})">Edit</button><button class="ba ba-del" onclick="del('script',${i})">Delete</button></div>`:''}
+      </div>
+      <div class="lc-body"><div class="script-text">${s.content}</div></div>
+    </div>`).join('');
+}
+
+/* ═══ RENDER AI ═══ */
+function renderAI(){
+  const l=document.getElementById('aiList');const isA=S.role==='admin';
+  if(!DB.ai.length){l.innerHTML='<div class="empty-st"><div class="ei">🤖</div><p>No AI videos.</p></div>';return;}
+  l.innerHTML=DB.ai.map((a,i)=>`
+    <div class="list-card">
+      <div class="lc-head gold-head">
+        <div><div class="lc-title">${a.title}</div><div class="lc-meta gm">AI Video Concept</div></div>
+        ${isA?`<div class="lc-acts"><button class="ba ba-ed" onclick="openEdit('ai',${i})">Edit</button><button class="ba ba-del" onclick="del('ai',${i})">Delete</button></div>`:''}
+      </div>
+      <div class="lc-body">
+        <div style="font-size:13px;color:var(--muted2);line-height:1.8;margin-bottom:12px;">${a.concept}</div>
+        <div style="font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:7px;font-weight:600;">AI Prompt</div>
+        <div style="background:var(--s3);border-radius:9px;padding:14px;font-size:13px;line-height:1.7;border-left:2px solid var(--gold);">${a.prompt}</div>
+      </div>
+    </div>`).join('');
+}
+
+/* ═══ RENDER QUESTIONS ═══ */
+function renderQuestions(){
+  const l=document.getElementById('qGrid');const isA=S.role==='admin';
+  const tl={it:'IT Industry',fresher:'Fresher',course:'Course',career:'Career'};
+  if(!DB.q.length){l.innerHTML='<div class="empty-st"><div class="ei">❓</div><p>No questions.</p></div>';return;}
+  l.innerHTML=DB.q.map((q,i)=>`
+    <div class="qc">
+      <div class="q-num">${String(i+1).padStart(2,'0')}</div>
+      <div style="flex:1;">
+        <div class="q-text">${q.q}</div>
+        <span class="qtag qt-${q.tag==='it'?'it':q.tag==='fresher'?'f':q.tag==='course'?'c':'ca'}">${tl[q.tag]||q.tag}</span>
+        ${isA?`<div class="q-acts"><button class="ba ba-ed" onclick="openEdit('q',${i})">Edit</button><button class="ba ba-del" onclick="del('q',${i})">Delete</button></div>`:''}
+      </div>
+    </div>`).join('');
+}
+
+/* ═══ RENDER LOG ═══ */
+function renderLog(){
+  const b=document.getElementById('logBody');
+  if(!DB.log.length){b.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--muted2);padding:28px;">No logins recorded.</td></tr>';return;}
+  b.innerHTML=DB.log.map((l,i)=>`
+    <tr>
+      <td style="color:var(--muted2);">${i+1}</td>
+      <td>${l.name}</td>
+      <td><span class="rb ${l.role==='admin'?'rb-admin':'rb-viewer'}">${l.role}</span></td>
+      <td style="color:var(--muted2);">${l.time}</td>
+    </tr>`).join('');
+}
+function clearLog(){if(!confirm('Clear all login records?'))return;DB.log=[];saveKey('log');renderLog();showToast('Log cleared','info');}
+function renderAll(){renderCalendar();renderScripts();renderAI();renderQuestions();}
+
+/* ═══ STATUS ═══ */
+function setSt(idx,s){
+  DB.cal[idx].status=s;saveKey('cal');renderCalendar();
+  showToast(s==='approved'?'Post approved':s==='rejected'?'Post rejected':'Moved to pending',s==='approved'?'ok':s==='rejected'?'err':'info');
+}
+
+/* ═══ MODAL ═══ */
+const FLDS={
+  cal:()=>`
+    <div class="mf"><label>Date / Day Label</label><input id="f_day" type="text" placeholder="Wed, 1 Apr 2026"></div>
+    <div class="mf"><label>Post Type</label><select id="f_type"><option value="video">🎬 Video</option><option value="ai">🤖 AI Video</option><option value="static">🖼 Static</option></select></div>
+    <div class="mf"><label>Title</label><input id="f_title" type="text"></div>
+    <div class="mf"><label>Caption</label><textarea id="f_caption"></textarea></div>
+    <div class="mf"><label>Theme Tag</label><input id="f_theme" type="text" placeholder="🔥 Pain Point"></div>
+    <div class="mf"><label>Script Index (0–5, leave blank if none)</label><input id="f_si" type="number" placeholder="e.g. 0"></div>`,
+  script:()=>`
+    <div class="mf"><label>Title</label><input id="f_title" type="text"></div>
+    <div class="mf"><label>Meta</label><input id="f_meta" type="text"></div>
+    <div class="mf"><label>Script Content</label><textarea id="f_content" style="min-height:190px;"></textarea></div>`,
+  ai:()=>`
+    <div class="mf"><label>Title</label><input id="f_title" type="text"></div>
+    <div class="mf"><label>Concept</label><textarea id="f_concept"></textarea></div>
+    <div class="mf"><label>AI Prompt</label><textarea id="f_prompt" style="min-height:130px;"></textarea></div>`,
+  q:()=>`
+    <div class="mf"><label>Question</label><textarea id="f_q"></textarea></div>
+    <div class="mf"><label>Category</label><select id="f_tag"><option value="it">IT Industry</option><option value="fresher">Fresher</option><option value="course">Course</option><option value="career">Career</option></select></div>`,
+};
+function openModal(type){
+  editType=type;editIdx=null;
+  const t={cal:'Add Post',script:'Add Script',ai:'Add AI Video',q:'Add Question'};
+  document.getElementById('modal-ttl').textContent=t[type];
+  document.getElementById('modal-flds').innerHTML=FLDS[type]();
+  document.getElementById('modal').classList.add('open');
+}
+function openEdit(type,idx){
+  editType=type;editIdx=idx;
+  const t={cal:'Edit Post',script:'Edit Script',ai:'Edit AI Video',q:'Edit Question'};
+  document.getElementById('modal-ttl').textContent=t[type];
+  document.getElementById('modal-flds').innerHTML=FLDS[type]();
+  const d=DB[type][idx];
+  if(type==='cal'){document.getElementById('f_day').value=d.day;document.getElementById('f_type').value=d.type;document.getElementById('f_title').value=d.title;document.getElementById('f_caption').value=d.caption;document.getElementById('f_theme').value=d.theme;document.getElementById('f_si').value=d.si!==null&&d.si!==undefined?d.si:'';}
+  else if(type==='script'){document.getElementById('f_title').value=d.title;document.getElementById('f_meta').value=d.meta;document.getElementById('f_content').value=d.content;}
+  else if(type==='ai'){document.getElementById('f_title').value=d.title;document.getElementById('f_concept').value=d.concept;document.getElementById('f_prompt').value=d.prompt;}
+  else if(type==='q'){document.getElementById('f_q').value=d.q;document.getElementById('f_tag').value=d.tag;}
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');editIdx=null;editType=null;}
+function saveModal(){
+  let item;
+  if(editType==='cal'){const si=document.getElementById('f_si').value;item={day:document.getElementById('f_day').value,type:document.getElementById('f_type').value,title:document.getElementById('f_title').value,caption:document.getElementById('f_caption').value,theme:document.getElementById('f_theme').value,status:editIdx!==null?DB.cal[editIdx].status:'pending',si:si!==''?parseInt(si):null};}
+  else if(editType==='script'){item={title:document.getElementById('f_title').value,meta:document.getElementById('f_meta').value,content:document.getElementById('f_content').value};}
+  else if(editType==='ai'){item={title:document.getElementById('f_title').value,concept:document.getElementById('f_concept').value,prompt:document.getElementById('f_prompt').value};}
+  else if(editType==='q'){item={q:document.getElementById('f_q').value,tag:document.getElementById('f_tag').value};}
+  if(editIdx!==null)DB[editType][editIdx]=item;else DB[editType].push(item);
+  saveKey(editType);
+  ({cal:renderCalendar,script:renderScripts,ai:renderAI,q:renderQuestions})[editType]();
+  closeModal();showToast('Saved successfully','ok');
+}
+function del(type,idx){
+  if(!confirm('Delete this item?'))return;
+  DB[type].splice(idx,1);saveKey(type);
+  ({cal:renderCalendar,script:renderScripts,ai:renderAI,q:renderQuestions})[type]();
+  showToast('Deleted','err');
+}
+
+/* ═══ TOAST ═══ */
+let tt;
+function showToast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  const icons={ok:'✓',err:'✕',info:'ℹ'};
+  t.textContent=(icons[type]||'·')+' '+msg;
+  t.className=`toast t-${type} show`;
+  clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+/* ═══ INIT ═══ */
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal();});
+setRole('admin');
+(async()=>{
+  await loadAll();
+  document.getElementById('loader').style.display='none';
+  showPg('pg-login');
+})();
+</script>
+</body>
+</html>
